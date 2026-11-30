@@ -97,7 +97,11 @@ check "import-scrapy-deps" python -c "import scrapy, protego, brotli, brotlicffi
 check "import-dask-deps" python -c "import dask, distributed, dask.dataframe"
 
 # No pip dependency conflicts involving the patched/pinned packages or their dependents (the dask-expr conflict, present before this PR, is ignored)
-check "no-conflicts-patched-packages" bash -c "! python -m pip check | grep -iE 'fsspec|s3fs|aiobotocore|botocore|transformers|huggingface|tokenizers|safetensors|pillow|brotli|protego|scrapy|bokeh|panel|holoviews|hvplot|seaborn|datashader|imageio|matplotlib|scikit-image|streamlit|intake|distributed|imagecodecs|anyio|soupsieve'"
+check "no-conflicts-patched-packages" bash -c '
+    python -m pip check | grep -viE "^dask-expr " | grep -iE "dask|partd|locket|toolz|fsspec|s3fs|aiobotocore|botocore|transformers|huggingface|tokenizers|safetensors|pillow|brotli|protego|scrapy|bokeh|panel|holoviews|hvplot|seaborn|datashader|imageio|matplotlib|scikit-image|streamlit|intake|distributed|imagecodecs|anyio|soupsieve"
+    statuses=("${PIPESTATUS[@]}")
+    (( statuses[0] <= 1 && statuses[1] <= 1 && statuses[2] == 1 ))
+'
 
 
 checkCondaPackageVersion "pyopenssl" "26.0.0"
