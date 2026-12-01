@@ -148,3 +148,27 @@ test('compares supported, EOL, unlisted, deprecated, and stale variants', () => 
     assert.ok(!report.unlistedVariants.some((item) => item.image === 'deprecated'));
     assert.match(renderReport(report), /Variant lifecycle report/);
 });
+
+test('treats manifests without a variants field as default images', () => {
+    const repoRoot = makeRepo({
+        anaconda: {
+            version: '1.0.0',
+            build: {}
+        }
+    });
+
+    const report = compareVersions(versions([{
+        id: 'anaconda',
+        platform: 'Anaconda',
+        version: 'latest',
+        status: 'supported',
+        releaseDate: null,
+        eolDate: null,
+        eolEstimated: false,
+        images: [{ image: 'anaconda', variant: '*' }],
+        evidence: 'Anaconda default image row'
+    }]), repoRoot, new Date('2026-03-01T00:00:00Z'));
+
+    assert.deepEqual(report.unlistedVariants, []);
+    assert.deepEqual(report.dataQuality, []);
+});

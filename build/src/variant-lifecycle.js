@@ -180,7 +180,9 @@ function loadManifests(repoRoot) {
             continue;
         }
         const manifest = readJson(manifestPath);
-        const variants = manifest.variants === null ? [null] : manifest.variants;
+        const variants = manifest.variants === undefined || manifest.variants === null
+            ? [null]
+            : manifest.variants;
         if (!Array.isArray(variants)) {
             fail(`${manifestPath}: variants must be an array or null`);
         }
