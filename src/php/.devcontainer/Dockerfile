@@ -4,17 +4,11 @@ FROM php:${VARIANT}
 # Install xdebug
 RUN if [ "$(php -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;')" = "8.6" ]; then \
         apt-get update \
-        && apt-get install -y --no-install-recommends libtool \
-        && mkdir -p /tmp/xdebug \
-        && curl -fsSL https://github.com/xdebug/xdebug/archive/refs/tags/3.6.0alpha1.tar.gz | tar -xz --strip-components=1 -C /tmp/xdebug \
-        && cd /tmp/xdebug \
-        && phpize \
-        && ./configure \
-        && make -j"$(nproc)" \
-        && make install \
-        && rm -rf /tmp/xdebug \
-        && cd / \
-        && apt-get purge -y --auto-remove libtool \
+        && apt-get install -y --no-install-recommends libtool unzip \
+        && curl -fL --output /usr/local/bin/pie https://github.com/php/pie/releases/latest/download/pie.phar \
+        && chmod +x /usr/local/bin/pie \
+        && pie install --skip-enable-extension "xdebug/xdebug:^3.6@alpha" \
+        && apt-get purge -y --auto-remove libtool unzip \
         && rm -rf /var/lib/apt/lists/*; \
     else \
         yes | pecl install xdebug; \
