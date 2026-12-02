@@ -16,10 +16,15 @@
         "ghcr.io/devcontainers/features/git:1": {
             "version": "latest",
             "ppa": "false"
-        }
+        },
+        "./local-features/patch-curl": {}
     },
     "overrideFeatureInstallOrder": [
-        "ghcr.io/devcontainers/features/common-utils"
+        "ghcr.io/devcontainers/features/common-utils",
+        "./local-features/apache-config",
+        "ghcr.io/devcontainers/features/node",
+        "ghcr.io/devcontainers/features/git",
+        "./local-features/patch-curl"
     ],
     // Configure tool-specific properties.
     "customizations": {

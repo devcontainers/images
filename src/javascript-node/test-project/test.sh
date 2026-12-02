@@ -9,6 +9,17 @@ check "yarn_version_new" yarn --version
 # Run common tests
 checkCommon
 
+# CVE-2026-8927: bookworm curl/libcurl must be patched (>= 8.21.0)
+if grep -q '^VERSION_CODENAME=bookworm' /etc/os-release; then
+    check-version-ge "curl-requirement" "$(curl --version | head -n 1 | cut -d ' ' -f 2)" "8.21.0"
+    for package in libcurl4 libcurl3-gnutls; do
+        if dpkg -s "$package" > /dev/null 2>&1; then
+            check-version-ge "${package}-requirement" "$(dpkg-query -W -f='${Version}' "$package")" "8.21.0"
+        fi
+    done
+fi
+check "curl-https" curl -fsSL -o /dev/null https://github.com
+
 # Image specific tests
 check "node" node --version
 node_version=$(node --version)

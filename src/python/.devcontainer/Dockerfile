@@ -1,5 +1,5 @@
 # [Choice] Python version (use -trixie or -bookworm variants to pin the OS): 3, 3.15, 3.14, 3.13, 3.12, 3.11, 3-trixie, 3.15-trixie, 3.14-trixie, 3.13-trixie, 3.12-trixie, 3.11-trixie, 3-bookworm, 3.15-bookworm, 3.14-bookworm, 3.13-bookworm, 3.12-bookworm, 3.11-bookworm
-ARG VARIANT=3-trixie
+ARG VARIANT=3-bookworm
 FROM python:${VARIANT}
 
 RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \

@@ -41,6 +41,14 @@ Alternatively, you can use the contents of [.devcontainer](.devcontainer) to ful
 
 Beyond `git`, this image / `Dockerfile` includes `zsh`, [Oh My Zsh!](https://ohmyz.sh/), a non-root `vscode` user with `sudo` access, and a set of common dependencies for development.
 
+### curl on bookworm
+
+To address [CVE-2026-8927](https://security-tracker.debian.org/tracker/CVE-2026-8927), the local `patch-curl` Feature in [.devcontainer/local-features](.devcontainer/local-features/patch-curl) runs after the other Features. On bookworm, if vulnerable curl packages are installed, it builds curl 8.21.0 from source and replaces the installed OpenSSL and GnuTLS curl packages with locally built Debian packages. This preserves package dependencies and installs curl in `/usr/local`. Trixie continues to use Debian's patched packages.
+
+Vulnerable libraries are removed from the final filesystem, not inherited image layers. Later apt installs or additional Features can reintroduce vulnerable packages; recheck customized images. Upstream curl 8.21.0 no longer supports RTMP or the NTLM_WB authentication helper, which Debian's older curl supported.
+
+The affected Dockerfiles default to Bookworm so their existing image smoke tests exercise the remediation. Each image's `test-project/test.sh` checks curl/libcurl versions and an HTTPS request. Published `latest` tags are unchanged.
+
 ## License
 
 Copyright (c) Microsoft Corporation. All rights reserved.

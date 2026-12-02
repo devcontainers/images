@@ -1,6 +1,6 @@
 # This Dockerfile uses separate build arguments instead of VARIANT
 ARG TARGET_JAVA_VERSION=25
-ARG BASE_IMAGE_VERSION_CODENAME=trixie
+ARG BASE_IMAGE_VERSION_CODENAME=bookworm
 FROM mcr.microsoft.com/devcontainers/base:${BASE_IMAGE_VERSION_CODENAME}
 
 USER root
