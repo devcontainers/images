@@ -1,5 +1,5 @@
 # [Choice] Ruby version: 4, 3.4, 3.3, 3.2, 4-trixie, 4-bookworm, 3.4-bookworm, 3.3-bookworm, 3.2-bookworm
-ARG VARIANT=4-bookworm
+ARG VARIANT=4-trixie
 FROM ruby:${VARIANT}
 
 RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \

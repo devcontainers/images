@@ -47,7 +47,7 @@ To address [CVE-2026-8927](https://security-tracker.debian.org/tracker/CVE-2026-
 
 Vulnerable libraries are removed from the final filesystem, not inherited image layers. Later apt installs or additional Features can reintroduce vulnerable packages; recheck customized images. The `libcurl3-nss` replacement retains Debian's library ABI but uses OpenSSL because upstream curl no longer supports NSS; NSS-specific configuration and integrations will not apply. Upstream curl 8.21.0 also no longer supports RTMP or the NTLM_WB authentication helper, which Debian's older curl supported.
 
-The affected Dockerfiles default to Bookworm so their existing image smoke tests exercise the remediation. Each image's `test-project/test.sh` checks curl/libcurl versions and an HTTPS request. Published `latest` tags are unchanged.
+Each image's `test-project/test.sh` checks curl/libcurl versions on Bookworm and an HTTPS request on all variants. Except for Jekyll, the Dockerfiles default to Trixie, so testing the remediation requires building a Bookworm variant.
 
 ## License
 

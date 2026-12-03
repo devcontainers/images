@@ -1,5 +1,5 @@
 # [Choice] Debian version: trixie, bookworm
-ARG VARIANT="bookworm"
+ARG VARIANT="trixie"
 FROM buildpack-deps:${VARIANT}-curl
 
 # Set locale so Unicode characters render correctly in locale-aware tools (e.g. tmux).
