@@ -6,11 +6,25 @@ source test-utils.sh vscode
 # Run common tests
 checkCommon
 
+# CVE-2026-8927: bookworm curl/libcurl must be patched (>= 8.23.0)
+if grep -q '^VERSION_CODENAME=bookworm' /etc/os-release; then
+    check-version-ge "curl-requirement" "$(curl --version | head -n 1 | cut -d ' ' -f 2)" "8.23.0"
+    for package in libcurl4 libcurl3-gnutls libcurl3-nss; do
+        if dpkg -s "$package" > /dev/null 2>&1; then
+            check-version-ge "${package}-requirement" "$(dpkg-query -W -f='${Version}' "$package")" "8.23.0"
+        fi
+    done
+fi
+check "curl-https" curl -fsSL -o /dev/null https://github.com
+
 # Help determine distro
 . /etc/os-release
 
 checkOSPackages "command-line-tools" build-essential cmake cppcheck valgrind clang lldb llvm gdb
 checkOSPackages "tools-for-vcpkg" tar curl zip unzip pkg-config bash-completion ninja-build
+if command -v llvm-symbolizer-14 > /dev/null; then
+    check "llvm-symbolizer-14" llvm-symbolizer-14 --version
+fi
 VCPKG_UNSUPPORTED_ARM64_VERSION_CODENAMES="buster"
 if [ "$(dpkg --print-architecture)" = "amd64" ] || [[ ! "${VCPKG_UNSUPPORTED_ARM64_VERSION_CODENAMES}" = *"${VERSION_CODENAME}"* ]]; then
     check "VCPKG_ROOT" [ -d "${VCPKG_ROOT}" ]

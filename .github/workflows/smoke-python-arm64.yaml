@@ -1,0 +1,24 @@
+name: Smoke test "python" ARM64 build
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - src/python/**
+
+jobs:
+  smoke-test:
+    name: Smoke test ARM64
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@v6
+
+      - name: Smoke test
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        id: smoke_test
+        uses: ./.github/actions/smoke-test
+        with:
+          image: python

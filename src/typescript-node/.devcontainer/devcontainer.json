@@ -7,8 +7,13 @@
 		"ghcr.io/devcontainers/features/git:1": {
             "version": "latest",
             "ppa": "false"
-        }
+        },
+		"./local-features/patch-curl": {}
 	},
+	"overrideFeatureInstallOrder": [
+		"ghcr.io/devcontainers/features/git",
+		"./local-features/patch-curl"
+	],
 
 	// Configure tool-specific properties.
 	"customizations": {
