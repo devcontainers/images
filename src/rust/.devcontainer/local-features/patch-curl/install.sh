@@ -32,6 +32,7 @@ done < <(dpkg-query -W -f='${binary:Package} ${db:Status-Status} ${Version}\n')
 
 patch_openssl=false
 patch_gnutls=false
+patch_nss=false
 for package in curl libcurl4 libcurl4-openssl-dev; do
     if [ -n "${installed[$package]:-}" ] && curl_version_vulnerable "${installed[$package]}"; then
         patch_openssl=true
@@ -40,13 +41,16 @@ done
 if [ -n "${installed[libcurl3-gnutls]:-}" ] && curl_version_vulnerable "${installed[libcurl3-gnutls]}"; then
     patch_gnutls=true
 fi
-for package in libcurl3-nss libcurl4-nss-dev libcurl4-gnutls-dev; do
+if [ -n "${installed[libcurl3-nss]:-}" ] && curl_version_vulnerable "${installed[libcurl3-nss]}"; then
+    patch_nss=true
+fi
+for package in libcurl4-nss-dev libcurl4-gnutls-dev; do
     if [ -n "${installed[$package]:-}" ] && curl_version_vulnerable "${installed[$package]}"; then
         echo "Unsupported vulnerable curl package: $package" >&2
         exit 1
     fi
 done
-if ! $patch_openssl && ! $patch_gnutls; then
+if ! $patch_openssl && ! $patch_gnutls && ! $patch_nss; then
     echo "No vulnerable bookworm curl packages installed; skipping curl patch."
     exit 0
 fi
@@ -55,9 +59,13 @@ for package in curl libcurl4 libcurl4-openssl-dev; do
     if $patch_openssl && [ -n "${installed[$package]:-}" ] &&
        dpkg --compare-versions "${installed[$package]}" gt "${CURL_VERSION}-1local1"; then
         echo "Refusing to downgrade $package ${installed[$package]}." >&2
-        exit 1
+        exit 0
     fi
 done
+if $patch_nss && dpkg --compare-versions "${installed[libcurl3-nss]}" gt "${CURL_VERSION}-1local1"; then
+    echo "Refusing to downgrade libcurl3-nss ${installed[libcurl3-nss]}." >&2
+    exit 0
+fi
 
 export DEBIAN_FRONTEND=noninteractive
 workdir="$(mktemp -d)"
@@ -206,6 +214,34 @@ if $patch_gnutls; then
     echo "activate-noawait ldconfig" > "$dir/DEBIAN/triggers"
     dpkg-deb --build --root-owner-group "$dir" "$workdir/libcurl3-gnutls.deb"
     packages+=("$workdir/libcurl3-gnutls.deb")
+fi
+
+if $patch_nss; then
+    echo "Replacing libcurl3-nss with an OpenSSL-backed compatibility library."
+    mkdir "$workdir/nss"
+    cd "$workdir/nss"
+    "$source_dir/configure" "${configure_args[@]}" --with-openssl
+    # Upstream removed NSS; retain Debian's symbol namespace with the OpenSSL backend.
+    grep -x CURL_OPENSSL_4 lib/libcurl.vers
+    sed -i 's/^CURL_OPENSSL_4$/CURL_NSS_3/' lib/libcurl.vers
+    make -j"$(nproc)"
+    ./src/curl --version | grep "^curl ${CURL_VERSION} .*libcurl/${CURL_VERSION} OpenSSL/"
+    lib="$workdir/nss/lib/.libs/libcurl.so.4.8.0"
+    check_abi "/usr/lib/$multiarch/libcurl-nss.so.4" "$lib"
+    depends="$(shared_dependencies "$lib")"
+    test -n "$depends"
+    dir="$workdir/pkg-libcurl3-nss"
+    package_control "$dir" libcurl3-nss "$depends" same
+    echo " This compatibility build uses OpenSSL because upstream removed NSS support." >> "$dir/DEBIAN/control"
+    mkdir -p "$dir/usr/lib/$multiarch"
+    install -m 755 "$lib" "$dir/usr/lib/$multiarch/libcurl-nss.so.4.8.0"
+    patchelf --set-soname libcurl-nss.so.4 "$dir/usr/lib/$multiarch/libcurl-nss.so.4.8.0"
+    ln -s libcurl-nss.so.4.8.0 "$dir/usr/lib/$multiarch/libcurl-nss.so.4"
+    ln -s libcurl-nss.so.4 "$dir/usr/lib/$multiarch/libcurl-nss.so.3"
+    echo "libcurl-nss 4 libcurl3-nss (>= $CURL_VERSION)" > "$dir/DEBIAN/shlibs"
+    echo "activate-noawait ldconfig" > "$dir/DEBIAN/triggers"
+    dpkg-deb --build --root-owner-group "$dir" "$workdir/libcurl3-nss.deb"
+    packages+=("$workdir/libcurl3-nss.deb")
 fi
 
 dpkg -i "${packages[@]}"
