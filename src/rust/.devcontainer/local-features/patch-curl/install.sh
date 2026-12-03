@@ -2,19 +2,12 @@
 set -euo pipefail
 
 # CVE-2026-8927: bookworm's curl packages do not yet include the upstream fix.
-CURL_VERSION=8.21.0
-CURL_SHA256=aa1b66a70eace83dc624508745646c08ae561de512ab403adffb93ac87fc72e6
+# 8.21.0 and 8.22.0 introduced further CVEs (e.g. CVE-2026-86411); 8.23.0 has none published.
+CURL_VERSION=8.23.0
+CURL_SHA256=8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5
 
 curl_version_vulnerable() {
-    local version="${1#*:}"
-    dpkg --compare-versions "$version" ge 7.12.0 || return 1
-    dpkg --compare-versions "$version" lt 8.21.0 || return 1
-    if { dpkg --compare-versions "$version" ge 8.14.2 && dpkg --compare-versions "$version" lt 8.15.0; } ||
-       { dpkg --compare-versions "$version" ge 8.16.1 && dpkg --compare-versions "$version" lt 8.17.0; } ||
-       { dpkg --compare-versions "$version" ge 8.20.1 && dpkg --compare-versions "$version" lt 8.21.0; }; then
-        return 1
-    fi
-    return 0
+    dpkg --compare-versions "${1#*:}" lt "$CURL_VERSION"
 }
 
 . /etc/os-release

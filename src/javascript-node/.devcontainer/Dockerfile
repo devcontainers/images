@@ -1,4 +1,4 @@
-ARG VARIANT=24-trixie
+ARG VARIANT=24-bookworm
 FROM node:${VARIANT}
 
 ARG USERNAME=node

@@ -1,4 +1,4 @@
-ARG VARIANT=8.6-apache-trixie
+ARG VARIANT=8.6-apache-bookworm
 FROM php:${VARIANT}
 
 # Install xdebug
