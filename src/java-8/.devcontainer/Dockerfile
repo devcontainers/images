@@ -1,5 +1,5 @@
 # [Choice] Debian OS version: bookworm, trixie
-ARG VARIANT="bookworm"
+ARG VARIANT="trixie"
 FROM mcr.microsoft.com/devcontainers/base:${VARIANT}
 
 # [Optional] Uncomment this section to install additional OS packages.

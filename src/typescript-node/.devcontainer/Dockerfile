@@ -1,5 +1,5 @@
 
-ARG VARIANT=24-bookworm
+ARG VARIANT=24-trixie
 FROM mcr.microsoft.com/devcontainers/javascript-node:5-${VARIANT}
 
 # Set locale so Unicode characters render correctly in locale-aware tools (e.g. tmux).
