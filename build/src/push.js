@@ -212,7 +212,7 @@ async function flattenBaseImage(baseImageTag, flattenedBaseImageTag, pushImages)
     const config = JSON.parse(containerInspectOutput)[0].Config;
     const envString = config.Env.reduce((prev, current) => prev + ' ' + current, '');
     const importArgs = `-c 'ENV ${envString}' -c 'ENTRYPOINT ${JSON.stringify(config.Entrypoint)}' -c 'CMD ${JSON.stringify(config.Cmd)}'`;
-    await asyncUtils.exec(`docker export devcontainers-build-flatten | docker import ${importArgs} - ${flattenedBaseImageTag}`, processOpts);
+    await asyncUtils.execShell(`docker export devcontainers-build-flatten | docker import ${importArgs} - ${flattenedBaseImageTag}`, processOpts);
     await asyncUtils.spawn('docker', ['container', 'rm', '-f', 'devcontainers-build-flatten'], processOpts);
 
     // Push if enabled
@@ -260,7 +260,7 @@ async function isImageAlreadyPublished(registryName, repositoryName, tagName) {
 }
 
 async function createOrUseBuilder() {
-    const builders = await asyncUtils.exec('docker buildx ls');
+    const builders = await asyncUtils.exec('docker', ['buildx', 'ls']);
     if (builders.indexOf(builderName) < 0) {
         await asyncUtils.spawn('docker', ['buildx', 'create', '--use', '--name', builderName]);
     } else {

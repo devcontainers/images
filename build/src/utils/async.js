@@ -11,6 +11,32 @@ const mkdirpCb = require('mkdirp');
 const copyFilesCb = require('copyfiles');
 const spawnCb = require('child_process').spawn;
 const execCb = require('child_process').exec;
+const execFileCb = require('child_process').execFile;
+
+function waitForProcess(proc) {
+    return new Promise((resolve, reject) => {
+        let result = '';
+        proc.on('close', (code, signal) => {
+            if (code !== 0) {
+                console.log(result);
+                const err = new Error(`Non-zero exit code: ${code} ${signal || ''}`);
+                err.result = result;
+                err.code = code;
+                err.signal = signal;
+                reject(err);
+                return;
+            }
+            resolve(result);
+        });
+        if (proc.stdout) {
+            proc.stdout.on('data', (chunk) => result += chunk.toString());
+        }
+        if (proc.stderr) {
+            proc.stderr.on('data', (chunk) => result += chunk.toString());
+        }
+        proc.on('error', reject);
+    });
+}
 
 module.exports = {
 
@@ -25,7 +51,11 @@ module.exports = {
     spawn: async (command, args, opts) => {
         console.log(`(*) Spawn: ${command}${args.reduce((prev, current) => `${prev} ${current}`, '')}`);
 
-        opts = opts || { stdio: 'inherit', shell: true };
+        opts = Object.assign({}, opts || { stdio: 'inherit' });
+        if (opts.shell === undefined) {
+            opts.shell = false;
+        }
+
         let echo = false;
         if (opts.stdio === 'inherit') {
             opts.stdio = 'pipe';
@@ -70,33 +100,19 @@ module.exports = {
         });
     },
 
-    exec: async (command, opts) => {
+    exec: async (file, args, opts) => {
+        console.log(`(*) Exec: ${file} ${args.join(' ')}`);
+
+        opts = Object.assign({}, opts || { stdio: 'inherit' });
+        opts.shell = false;
+        return waitForProcess(execFileCb(file, args, opts));
+    },
+
+    execShell: async (command, opts) => {
         console.log(`(*) Exec: ${command}`);
 
-        opts = opts || { stdio: 'inherit', shell: true };
-        return new Promise((resolve, reject) => {
-            let result = '';
-            const proc = execCb(command, opts);
-            proc.on('close', (code, signal) => {
-                if (code !== 0) {
-                    console.log(result);
-                    const err = new Error(`Non-zero exit code: ${code} ${signal || ''}`);
-                    err.result = result;
-                    err.code = code;
-                    err.signal = signal;
-                    reject(err);
-                    return;
-                }
-                resolve(result);
-            });
-            if (proc.stdout) {
-                proc.stdout.on('data', (chunk) => result += chunk.toString());
-            }
-            if (proc.stderr) {
-                proc.stderr.on('data', (chunk) => result += chunk.toString());
-            }
-            proc.on('error', reject);
-        });
+        opts = Object.assign({}, opts || { stdio: 'inherit' });
+        return waitForProcess(execCb(command, opts));
     },
 
     // async rename
@@ -211,4 +227,3 @@ module.exports = {
         });
     }
 };
-
