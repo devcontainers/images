@@ -75,11 +75,6 @@
       "resolved": "ghcr.io/devcontainers/features/php@sha256:d2367aa5d0c6c39e824e81c1d53696fc3c6370aca5d954105d3675d0a176137f",
       "integrity": "sha256:d2367aa5d0c6c39e824e81c1d53696fc3c6370aca5d954105d3675d0a176137f"
     },
-    "ghcr.io/devcontainers/features/python:1": {
-      "version": "1.8.1",
-      "resolved": "ghcr.io/devcontainers/features/python@sha256:7b35df4ff12f378effab187341b1b1b2373de6dd6d027d87aa77dd246c62b517",
-      "integrity": "sha256:7b35df4ff12f378effab187341b1b1b2373de6dd6d027d87aa77dd246c62b517"
-    },
     "ghcr.io/devcontainers/features/ruby:2": {
       "version": "2.0.0",
       "resolved": "ghcr.io/devcontainers/features/ruby@sha256:31b07475acf72a649c2f323d2ab5c15e1a0c286e7495be822b0850e240a9b5b7",

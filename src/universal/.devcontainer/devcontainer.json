@@ -24,7 +24,7 @@
             // after Oryx repoints nvm/current to /opt/nodejs/<version>, sourcing nvm.sh returns 3.
             "nvmVersion": "0.40.8"
         },
-        "ghcr.io/devcontainers/features/python:1": {
+        "./local-features/python": {
             "version": "3.14.2",
             "additionalVersions": "3.13.8",
             "installJupyterlab": "true",
@@ -86,7 +86,7 @@
         "ghcr.io/devcontainers/features/hugo",
         "ghcr.io/devcontainers/features/node",
         "ghcr.io/devcontainers/features/conda",
-        "ghcr.io/devcontainers/features/python",
+        "./local-features/python",
         "./local-features/patch-python",
         "ghcr.io/devcontainers/features/php",
         "ghcr.io/devcontainers/features/ruby",
