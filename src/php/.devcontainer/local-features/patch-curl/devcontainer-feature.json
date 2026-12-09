@@ -1,0 +1,14 @@
+{
+    "id": "patch-curl",
+    "name": "Patch curl on Debian bookworm",
+    "installsAfter": [
+        "ghcr.io/devcontainers/features/common-utils",
+        "ghcr.io/devcontainers/features/git",
+        "ghcr.io/devcontainers/features/go",
+        "ghcr.io/devcontainers/features/java",
+        "ghcr.io/devcontainers/features/node",
+        "ghcr.io/devcontainers/features/python",
+        "ghcr.io/devcontainers/features/ruby",
+        "ghcr.io/devcontainers/features/rust"
+    ]
+}
