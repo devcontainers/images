@@ -9,7 +9,7 @@
 		"22-bookworm"
 	],
 	"build": {
-		"latest": "24-trixie",
+		"latest": "26-trixie",
 		"rootDistro": "debian",
 		"parent": "javascript-node",
 		"architectures": {
