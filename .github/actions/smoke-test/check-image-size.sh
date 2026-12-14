@@ -32,12 +32,13 @@ install_bc() {
 get_uncompressed_image_size() {
     local image_id="$1"
 
-    docker image history \
+    local history
+    history=$(docker image history \
         --no-trunc \
         --human=false \
         --format='{{.Size}}' \
-        "$image_id" |
-        awk '{ total += $1 } END { print total + 0 }'
+        "$image_id") || return
+    awk '{ total += $1 } END { print total + 0 }' <<< "$history"
 }
 
 check_image_size() {
