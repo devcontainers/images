@@ -29,6 +29,17 @@ install_bc() {
     fi
 }
 
+get_uncompressed_image_size() {
+    local image_id="$1"
+
+    docker image history \
+        --no-trunc \
+        --human=false \
+        --format='{{.Size}}' \
+        "$image_id" |
+        awk '{ total += $1 } END { print total + 0 }'
+}
+
 check_image_size() {
     IMAGE="$1"
     THRESHOLD_IN_GB="$2"
@@ -38,19 +49,15 @@ check_image_size() {
 
     #Read the image id of the original image, not the modified image with uid and gid
     IMAGE_ID=$(docker images -q  --filter=reference="$id_image")   
-    # Find the size of the image
-    IMAGE_SIZE=$(docker image inspect --format='{{.Size}}' "$IMAGE_ID")
-    # Output the size
-    echo "Size of the image $IMAGE_ID: $IMAGE_SIZE bytes"
+    # Sum the uncompressed layer sizes. Docker 29 reports compressed content
+    # size through image inspect when using the containerd image store.
+    IMAGE_SIZE=$(get_uncompressed_image_size "$IMAGE_ID")
+    echo "Uncompressed size of the image $IMAGE_ID: $IMAGE_SIZE bytes"
     threshold=$(convert_gb_to_bytes "$THRESHOLD_IN_GB")
-    # Retrieve the Docker image size
     echo -e "\nThreshold is $threshold bytes ie $THRESHOLD_IN_GB GB"
-    # Remove the 'MB' from the size string and convert to an integer
-    image_size=${IMAGE_SIZE%bytes}
-    image_size=${image_size//.}
     # Check if the image size is above the threshold
     echo -e "\n🧪 Checking image size of $IMAGE :"
-    if [ -n $image_size  ] && [ $image_size -gt $threshold ]; then
+    if [ "$IMAGE_SIZE" -gt "$threshold" ]; then
         echo -e "\nImage size exceeds the threshold of $THRESHOLD_IN_GB gb"
         echo -e "\n❌ Image size check failed."
         exit 1;
