@@ -1,9 +1,9 @@
 {
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {
-      "version": "2.7.1",
-      "resolved": "ghcr.io/devcontainers/features/common-utils@sha256:e76a6a8a35d1ad824daad1540725e0ec9f8ed2dc00d2850e990a9830013c7d08",
-      "integrity": "sha256:e76a6a8a35d1ad824daad1540725e0ec9f8ed2dc00d2850e990a9830013c7d08"
+      "version": "2.7.2",
+      "resolved": "ghcr.io/devcontainers/features/common-utils@sha256:08e5a6ad4b672301c2010944217aeea4f428a87f4349d9bbf8bc97211238674b",
+      "integrity": "sha256:08e5a6ad4b672301c2010944217aeea4f428a87f4349d9bbf8bc97211238674b"
     },
     "ghcr.io/devcontainers/features/conda:2": {
       "version": "2.0.2",
@@ -76,9 +76,9 @@
       "integrity": "sha256:d2367aa5d0c6c39e824e81c1d53696fc3c6370aca5d954105d3675d0a176137f"
     },
     "ghcr.io/devcontainers/features/python:1": {
-      "version": "1.8.1",
-      "resolved": "ghcr.io/devcontainers/features/python@sha256:7b35df4ff12f378effab187341b1b1b2373de6dd6d027d87aa77dd246c62b517",
-      "integrity": "sha256:7b35df4ff12f378effab187341b1b1b2373de6dd6d027d87aa77dd246c62b517"
+      "version": "1.8.2",
+      "resolved": "ghcr.io/devcontainers/features/python@sha256:3ef2d12f8b479739b5975db7029250302b9b695c31103b8d409978fa27e9fbb5",
+      "integrity": "sha256:3ef2d12f8b479739b5975db7029250302b9b695c31103b8d409978fa27e9fbb5"
     },
     "ghcr.io/devcontainers/features/ruby:2": {
       "version": "2.0.0",
