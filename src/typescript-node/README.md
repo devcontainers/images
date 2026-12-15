@@ -15,6 +15,8 @@
 | *Container OS* | Debian |
 | *Languages, platforms* | Node.js, TypeScript |
 
+The [smoke workflow](../../.github/workflows/smoke-typescript-node.yaml) builds and tests the default variant on native x64 and arm64 GitHub-hosted runners.
+
 ## Using this image
 
 You can directly reference pre-built versions of `Dockerfile` by using the `image` property in `.devcontainer/devcontainer.json` or updating the `FROM` statement in your own  `Dockerfile` to one of the following. An example `Dockerfile` is included in this repository.
@@ -37,6 +39,8 @@ The examples below demonstrate stable image [semantic versioning](https://semver
 However, we only do security patching on the latest [non-breaking, in support](https://github.com/devcontainers/images/issues/90) versions of images (e.g. `5-26`). You may want to run `apt-get update && apt-get upgrade` in your Dockerfile if you lock to a more specific version to at least pick up OS security updates.
 
 Beyond TypeScript, Node.js, and `git`, this image / `Dockerfile` includes `eslint`, `zsh`, [Oh My Zsh!](https://ohmyz.sh/), a non-root `node` user with `sudo` access, and a set of common dependencies for development. Since `tslint` is [now fully deprecated](https://github.com/palantir/tslint/issues/4534), the image includes `tslint-to-eslint-config` globally to help you migrate.
+
+The globally installed TypeScript compiler is pinned to the `7.1.1-rc` prerelease to address [GO-2026-6809](https://pkg.go.dev/vuln/GO-2026-6809). Projects can continue to install their own TypeScript version locally.
 
 Note that, while `eslint`and `typescript` are installed globally for convenience, [as of ESLint 6](https://eslint.org/docs/user-guide/migrating-to-6.0.0#-plugins-and-shareable-configs-are-no-longer-affected-by-eslints-location), you will need to install the following packages locally to lint TypeScript code: `@typescript-eslint/eslint-plugin`, `@typescript-eslint/parser`, `eslint`, `typescript`.
 
