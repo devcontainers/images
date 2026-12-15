@@ -1,5 +1,5 @@
 {
-	"version": "5.2.7",
+	"version": "6.0.0",
 	"variants": [
 		"26-trixie",
 		"24-trixie",
@@ -9,7 +9,7 @@
 		"22-bookworm"
 	],
 	"build": {
-		"latest": "24-trixie",
+		"latest": "26-trixie",
 		"rootDistro": "debian",
 		"parent": "javascript-node",
 		"architectures": {

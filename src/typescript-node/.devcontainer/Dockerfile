@@ -1,5 +1,5 @@
 
-ARG VARIANT=24-trixie
+ARG VARIANT=26-trixie
 FROM mcr.microsoft.com/devcontainers/javascript-node:5-${VARIANT}
 
 # Set locale so Unicode characters render correctly in locale-aware tools (e.g. tmux).
@@ -7,7 +7,10 @@ ENV LANG=C.UTF-8
 
 # Install tslint, typescript. eslint is installed by javascript image
 ARG NODE_MODULES="tslint-to-eslint-config typescript"
-RUN su node -c "umask 0002 && npm install -g ${NODE_MODULES}" \
+ENV PATH=/opt/corepack/node_modules/.bin:${PATH}
+RUN npm install --prefix /opt/corepack corepack \
+    && /opt/corepack/node_modules/.bin/corepack enable --install-directory /usr/local/bin \
+    && su node -c "umask 0002 && npm install -g ${NODE_MODULES}" \
     && npm cache clean --force > /dev/null 2>&1
 
 # [Optional] Uncomment this section to install additional OS packages.
