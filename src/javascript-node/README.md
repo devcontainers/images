@@ -30,11 +30,11 @@ We publish stable releases and experimental development images (`dev-*`, which c
 
 The examples below demonstrate stable image [semantic versioning](https://semver.org/); see the links above for current tags.
 
-- `mcr.microsoft.com/devcontainers/javascript-node:5-24` (or `5-24-trixie`, `5-24-bookworm`)
-- `mcr.microsoft.com/devcontainers/javascript-node:5.2-24` (or `5.2-24-trixie`, `5.2-24-bookworm`)
-- `mcr.microsoft.com/devcontainers/javascript-node:5.2.7-24` (or `5.2.7-24-trixie`, `5.2.7-24-bookworm`)
+- `mcr.microsoft.com/devcontainers/javascript-node:6-24` (or `6-24-trixie`, `6-24-bookworm`)
+- `mcr.microsoft.com/devcontainers/javascript-node:6.0-24` (or `6.0-24-trixie`, `6.0-24-bookworm`)
+- `mcr.microsoft.com/devcontainers/javascript-node:6.0.0-24` (or `6.0.0-24-trixie`, `6.0.0-24-bookworm`)
 
-However, we only do security patching on the latest [non-breaking, in support](https://github.com/devcontainers/images/issues/90) versions of images (e.g. `5-24`). You may want to run `apt-get update && apt-get upgrade` in your Dockerfile if you lock to a more specific version to at least pick up OS security updates.
+However, we only do security patching on the latest [non-breaking, in support](https://github.com/devcontainers/images/issues/90) versions of images (e.g. `6-24`). You may want to run `apt-get update && apt-get upgrade` in your Dockerfile if you lock to a more specific version to at least pick up OS security updates.
 
 Beyond Node.js and `git`, this image / `Dockerfile` includes `eslint`, `zsh`, [Oh My Zsh!](https://ohmyz.sh/), a non-root `node` user with `sudo` access, and a set of common dependencies for development. [Node Version Manager](https://github.com/nvm-sh/nvm) (`nvm`) is also included in case you need to use a different version of Node.js than the one included in the image.
 

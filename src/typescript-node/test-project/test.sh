@@ -13,7 +13,7 @@ checkGlobalTypescript() {
 }
 
 check "yarn_version" yarn --version
-sudo corepack enable && corepack prepare yarn@4.9.4 --activate
+corepack prepare yarn@4.9.4 --activate
 check "yarn_version_new" yarn --version
 
 # Run common tests

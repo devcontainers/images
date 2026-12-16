@@ -1,4 +1,4 @@
-ARG VARIANT=24-trixie
+ARG VARIANT=26-trixie
 FROM node:${VARIANT}
 
 ARG USERNAME=node
@@ -21,6 +21,9 @@ RUN \
     && chmod g+s ${NPM_GLOBAL} \
     && npm config -g set prefix ${NPM_GLOBAL} \
     && su ${USERNAME} -c "npm config -g set prefix ${NPM_GLOBAL}" \
+    # Node.js 25+ no longer bundles Corepack.
+    && npm install -g corepack \
+    && corepack enable \
     # Install eslint
     && su ${USERNAME} -c "umask 0002 && npm install -g eslint" \
     && npm cache clean --force > /dev/null 2>&1
