@@ -2,6 +2,16 @@
 cd $(dirname "$0")
 
 source test-utils.sh node
+checkGlobalTypescript() {
+	local source result
+	source=$(mktemp --suffix=.ts) || return 1
+	printf 'const answer: number = 42;\n' > "$source" \
+		&& tsc --noEmit --ignoreConfig "$source"
+	result=$?
+	rm -f "$source"
+	return "$result"
+}
+
 check "yarn_version" yarn --version
 corepack prepare yarn@4.9.4 --activate
 check "yarn_version_new" yarn --version
@@ -19,6 +29,7 @@ case "${node_version}" in
 	*) check-version-ge "node-requirement" "${node_version}" "v27.0.0" ;;
 esac
 check "lang-utf8" test "${LANG}" = "C.UTF-8"
+check "typescript-global-version" sh -c 'test "$(tsc --version)" = "Version 7.1.1-rc"'
 sudo rm -f yarn.lock
 sudo rm -rf .yarn/*
 sudo touch yarn.lock
@@ -26,6 +37,7 @@ sudo chmod a+rw yarn.lock
 check "yarn" yarn install
 sudo rm -f package-lock.json
 check "eslint" eslint --no-warn-ignored src/server.ts
+check "typescript-global-compile" checkGlobalTypescript
 check "typescript" npm run compile
 check "test-project" npm run test
 npm config delete prefix

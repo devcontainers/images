@@ -6,7 +6,7 @@ FROM mcr.microsoft.com/devcontainers/javascript-node:5-${VARIANT}
 ENV LANG=C.UTF-8
 
 # Install tslint, typescript. eslint is installed by javascript image
-ARG NODE_MODULES="tslint-to-eslint-config typescript"
+ARG NODE_MODULES="tslint-to-eslint-config typescript@7.1.1-rc"
 ENV PATH=/opt/corepack/node_modules/.bin:${PATH}
 RUN npm install --prefix /opt/corepack corepack \
     && /opt/corepack/node_modules/.bin/corepack enable --install-directory /usr/local/bin \

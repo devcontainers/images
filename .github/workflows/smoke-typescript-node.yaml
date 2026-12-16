@@ -13,8 +13,16 @@ on:
       - build/**
 jobs:
   smoke-test:
-    name: Smoke test
-    runs-on: ubuntu-latest
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Smoke test
+            runner: ubuntu-latest
+          - name: Smoke test (arm64)
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
     steps:
 
     - name: Checkout
