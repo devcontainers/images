@@ -5,18 +5,87 @@
 **Source release/branch:** [main](https://github.com/devcontainers/images/tree/main/src/base-alpine)
 
 **Image variations:**
+- [3.24](#variant-324)
 - [3.23](#variant-323)
 - [3.22](#variant-322)
-- [3.21](#variant-321)
+
+## Variant: 3.24
+
+**Digest:** sha256:00daa411262df3efa4eb37173f03b193ef4e40b660dc85ee24f74e6e8eb86b20
+
+**Tags:**
+```
+mcr.microsoft.com/devcontainers/base:dev-alpine3.24
+mcr.microsoft.com/devcontainers/base:dev-alpine
+```
+> *To keep up to date, we recommend using partial version numbers. Use the major version number to get all non-breaking changes (e.g. `0-`) or major and minor to only get fixes (e.g. `0.200-`).*
+
+**Linux distribution:** Alpine Linux v3.24
+
+**Architectures:** linux/amd64, linux/arm64
+
+**Available (non-root) user:** vscode
+
+### Contents
+**Tools installed using git**
+
+| Tool | Commit | Path |
+|------|--------|------|
+| [Oh My Zsh!](https://github.com/ohmyzsh/ohmyzsh) | f79c2db60460731cf79b10e7e05a86e4cb7726b9 | /home/vscode/.oh-my-zsh |
+
+**Other tools and utilities**
+
+| Tool | Version | Path |
+|------|---------|------|
+| [git](https://github.com/git/git) | 2.56.1 | 
+
+**Additional linux tools and packages**
+
+| Tool / library | Version |
+|----------------|---------|
+| git | 2.54.1-r0 |
+| openssh-client-default | 10.3_p1-r2 |
+| gnupg | 2.4.9-r1 |
+| procps-ng | 4.0.6-r0 |
+| lsof | 4.99.6-r0 |
+| htop | 3.5.3-r0 |
+| net-tools | 2.10-r3 |
+| psmisc | 23.7-r0 |
+| curl | 8.23.0-r0 |
+| wget | 1.25.0-r3 |
+| rsync | 3.5.2-r1 |
+| ca-certificates | 20261020-r0 |
+| unzip | 6.0-r16 |
+| zip | 3.0-r13 |
+| nano | 9.3-r0 |
+| vim | 9.2.1352-r0 |
+| less | 702-r0 |
+| jq | 1.8.2-r0 |
+| libgcc | 15.2.0-r5 |
+| libstdc++ | 15.2.0-r5 |
+| krb5-libs | 1.22.3-r0 |
+| libintl | 1.0-r0 |
+| lttng-ust | 2.14.2-r0 |
+| tzdata | 2026f-r0 |
+| userspace-rcu | 0.15.3-r0 |
+| zlib | 1.4-r0 |
+| sudo | 1.9.17_p2-r2 |
+| coreutils | 9.11-r0 |
+| sed | 4.9-r2 |
+| grep | 3.12-r0 |
+| which | 2.23-r0 |
+| ncdu | 1.22-r2 |
+| shadow | 4.20.4-r0 |
+| strace | 6.19-r1 |
+| man-pages | 6.18-r0 |
 
 ## Variant: 3.23
 
-**Digest:** sha256:d876a96f8a09d45c25bfae0666c5f2e14a01f2dc6d351047bd7ee1c61ab4f27c
+**Digest:** sha256:e7b48587b7a002417f73e1e12a836c718f48f47e6f35b38a360ef5fbd53038fd
 
 **Tags:**
 ```
 mcr.microsoft.com/devcontainers/base:dev-alpine3.23
-mcr.microsoft.com/devcontainers/base:dev-alpine
 ```
 > *To keep up to date, we recommend using partial version numbers. Use the major version number to get all non-breaking changes (e.g. `0-`) or major and minor to only get fixes (e.g. `0.200-`).*
 
@@ -31,44 +100,44 @@ mcr.microsoft.com/devcontainers/base:dev-alpine
 
 | Tool | Commit | Path |
 |------|--------|------|
-| [Oh My Zsh!](https://github.com/ohmyzsh/ohmyzsh) | 083c339e0622bfc144b66ebf1a2e8dbe7d2ada0d | /home/vscode/.oh-my-zsh |
+| [Oh My Zsh!](https://github.com/ohmyzsh/ohmyzsh) | f79c2db60460731cf79b10e7e05a86e4cb7726b9 | /home/vscode/.oh-my-zsh |
 
 **Other tools and utilities**
 
 | Tool | Version | Path |
 |------|---------|------|
-| [git](https://github.com/git/git) | 2.56.0 | 
+| [git](https://github.com/git/git) | 2.56.1 | 
 
 **Additional linux tools and packages**
 
 | Tool / library | Version |
 |----------------|---------|
-| git | 2.52.0-r0 |
-| openssh-client-default | 10.2_p1-r0 |
+| git | 2.52.1-r0 |
+| openssh-client-default | 10.2_p1-r1 |
 | gnupg | 2.4.9-r0 |
 | procps-ng | 4.0.5-r0 |
 | lsof | 4.99.5-r0 |
 | htop | 3.4.1-r2 |
 | net-tools | 2.10-r3 |
 | psmisc | 23.7-r0 |
-| curl | 8.22.0-r0 |
+| curl | 8.23.0-r0 |
 | wget | 1.25.0-r2 |
-| rsync | 3.5.0-r0 |
-| ca-certificates | 20260909-r0 |
+| rsync | 3.5.2-r1 |
+| ca-certificates | 20261020-r0 |
 | unzip | 6.0-r16 |
 | zip | 3.0-r13 |
 | nano | 8.7-r0 |
-| vim | 9.2.1091-r0 |
+| vim | 9.2.1352-r0 |
 | less | 685-r0 |
 | jq | 1.8.2-r0 |
 | libgcc | 15.2.0-r2 |
 | libstdc++ | 15.2.0-r2 |
-| krb5-libs | 1.22.1-r0 |
+| krb5-libs | 1.22.3-r0 |
 | libintl | 0.24.1-r1 |
 | lttng-ust | 2.14.0-r0 |
-| tzdata | 2026e-r0 |
+| tzdata | 2026f-r0 |
 | userspace-rcu | 0.15.3-r0 |
-| zlib | 1.3.2-r1 |
+| zlib | 1.4-r0 |
 | sudo | 1.9.17_p2-r0 |
 | coreutils | 9.8-r1 |
 | sed | 4.9-r2 |
@@ -81,7 +150,7 @@ mcr.microsoft.com/devcontainers/base:dev-alpine
 
 ## Variant: 3.22
 
-**Digest:** sha256:8d0444656fc2288fc1f90b42938fbf2c2e57872cc8c069581ca9880b25c521ee
+**Digest:** sha256:efef8d3e52f6b2514dfcafe5be587743ba038dbcd06e9c098c62a29c257c5046
 
 **Tags:**
 ```
@@ -100,30 +169,30 @@ mcr.microsoft.com/devcontainers/base:dev-alpine3.22
 
 | Tool | Commit | Path |
 |------|--------|------|
-| [Oh My Zsh!](https://github.com/ohmyzsh/ohmyzsh) | 083c339e0622bfc144b66ebf1a2e8dbe7d2ada0d | /home/vscode/.oh-my-zsh |
+| [Oh My Zsh!](https://github.com/ohmyzsh/ohmyzsh) | f79c2db60460731cf79b10e7e05a86e4cb7726b9 | /home/vscode/.oh-my-zsh |
 
 **Other tools and utilities**
 
 | Tool | Version | Path |
 |------|---------|------|
-| [git](https://github.com/git/git) | 2.56.0 | 
+| [git](https://github.com/git/git) | 2.56.1 | 
 
 **Additional linux tools and packages**
 
 | Tool / library | Version |
 |----------------|---------|
 | git | 2.49.1-r0 |
-| openssh-client-default | 10.0_p1-r10 |
+| openssh-client-default | 10.0_p1-r11 |
 | gnupg | 2.4.9-r0 |
 | procps-ng | 4.0.4-r3 |
 | lsof | 4.99.4-r1 |
 | htop | 3.4.1-r1 |
 | net-tools | 2.10-r3 |
 | psmisc | 23.7-r0 |
-| curl | 8.14.1-r3 |
+| curl | 8.14.1-r4 |
 | wget | 1.25.0-r1 |
-| rsync | 3.5.0-r0 |
-| ca-certificates | 20260909-r0 |
+| rsync | 3.5.2-r1 |
+| ca-certificates | 20261020-r0 |
 | unzip | 6.0-r15 |
 | zip | 3.0-r13 |
 | nano | 8.4-r0 |
@@ -135,9 +204,9 @@ mcr.microsoft.com/devcontainers/base:dev-alpine3.22
 | krb5-libs | 1.21.3-r0 |
 | libintl | 0.24.1-r0 |
 | lttng-ust | 2.13.9-r0 |
-| tzdata | 2026e-r0 |
+| tzdata | 2026f-r0 |
 | userspace-rcu | 0.15.2-r0 |
-| zlib | 1.3.2-r1 |
+| zlib | 1.4-r0 |
 | sudo | 1.9.17_p2-r0 |
 | coreutils | 9.7-r1 |
 | sed | 4.9-r2 |
@@ -147,73 +216,4 @@ mcr.microsoft.com/devcontainers/base:dev-alpine3.22
 | shadow | 4.17.3-r0 |
 | strace | 6.13-r0 |
 | man-pages | 6.13-r0 |
-
-## Variant: 3.21
-
-**Digest:** sha256:c84185b3acd9070edd57d2785959416f549a7706ae44ecc162aa69bdcba9485b
-
-**Tags:**
-```
-mcr.microsoft.com/devcontainers/base:dev-alpine3.21
-```
-> *To keep up to date, we recommend using partial version numbers. Use the major version number to get all non-breaking changes (e.g. `0-`) or major and minor to only get fixes (e.g. `0.200-`).*
-
-**Linux distribution:** Alpine Linux v3.21
-
-**Architectures:** linux/amd64, linux/arm64
-
-**Available (non-root) user:** vscode
-
-### Contents
-**Tools installed using git**
-
-| Tool | Commit | Path |
-|------|--------|------|
-| [Oh My Zsh!](https://github.com/ohmyzsh/ohmyzsh) | 083c339e0622bfc144b66ebf1a2e8dbe7d2ada0d | /home/vscode/.oh-my-zsh |
-
-**Other tools and utilities**
-
-| Tool | Version | Path |
-|------|---------|------|
-| [git](https://github.com/git/git) | 2.56.0 | 
-
-**Additional linux tools and packages**
-
-| Tool / library | Version |
-|----------------|---------|
-| git | 2.47.3-r0 |
-| openssh-client-default | 9.9_p2-r0 |
-| gnupg | 2.4.9-r0 |
-| procps-ng | 4.0.4-r2 |
-| lsof | 4.99.4-r0 |
-| htop | 3.3.0-r0 |
-| net-tools | 2.10-r3 |
-| psmisc | 23.7-r0 |
-| curl | 8.14.1-r2 |
-| wget | 1.25.0-r0 |
-| rsync | 3.5.0-r0 |
-| ca-certificates | 20260909-r0 |
-| unzip | 6.0-r15 |
-| zip | 3.0-r13 |
-| nano | 8.2-r0 |
-| vim | 9.1.1105-r0 |
-| less | 668-r0 |
-| jq | 1.7.1-r0 |
-| libgcc | 14.2.0-r4 |
-| libstdc++ | 14.2.0-r4 |
-| krb5-libs | 1.21.3-r0 |
-| libintl | 0.22.5-r0 |
-| lttng-ust | 2.13.8-r0 |
-| tzdata | 2026e-r0 |
-| userspace-rcu | 0.14.1-r1 |
-| zlib | 1.3.2-r1 |
-| sudo | 1.9.17_p1-r0 |
-| coreutils | 9.5-r2 |
-| sed | 4.9-r2 |
-| grep | 3.11-r0 |
-| which | 2.21-r5 |
-| ncdu | 1.21-r0 |
-| shadow | 4.16.0-r1 |
-| strace | 6.12-r0 |
-| man-pages | 6.9.1-r0 |
 

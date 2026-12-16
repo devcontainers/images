@@ -4,7 +4,7 @@
 
 **Source release/branch:** [main](https://github.com/devcontainers/images/tree/main/src/anaconda)
 
-**Digest:** sha256:a84bb35608df2af941e4d402ae33cf5712cb25279c7ed8d5b11f1183989401c8
+**Digest:** sha256:935055498194d752dc9a3ac0a5b2a52145569fb9a4672a218b01048ef4bf7873
 
 **Tags:**
 ```
@@ -23,7 +23,7 @@ mcr.microsoft.com/devcontainers/anaconda:dev-3
 
 | Language / runtime | Version | Path |
 |--------------------|---------|------|
-| [Python](https://www.python.org/) | 3.12.15 | /opt/conda |
+| [Python](https://www.python.org/) | 3.12.16 | /opt/conda |
 | [Jupyter Notebooks](https://jupyter.org/) | 7.6.3 | /opt/conda |
 | [Jupyter Lab](https://jupyter.org/) | 4.6.4 | /opt/conda |
 
@@ -31,7 +31,7 @@ mcr.microsoft.com/devcontainers/anaconda:dev-3
 
 | Tool | Commit | Path |
 |------|--------|------|
-| [Oh My Zsh!](https://github.com/ohmyzsh/ohmyzsh) | 3e7ef0182f59c7990a52cf6ec2981adb56d5b368 | /home/vscode/.oh-my-zsh |
+| [Oh My Zsh!](https://github.com/ohmyzsh/ohmyzsh) | c0140703a53eb0d22be44f7bac318d0baacc927c | /home/vscode/.oh-my-zsh |
 
 **Pip / pipx installed tools and packages**
 
@@ -39,41 +39,41 @@ mcr.microsoft.com/devcontainers/anaconda:dev-3
 |----------------|---------|
 | joblib | 1.4.2 |
 | cookiecutter | 2.6.0 |
-| cryptography | 50.0.0 |
-| mistune | 3.3.3 |
+| cryptography | 50.0.2 |
+| mistune | 3.4.0 |
 | numpy | 1.26.4 |
-| certifi | 2026.7.22 |
-| setuptools | 84.0.0 |
-| wheel | 0.47.0 |
-| nbconvert | 7.17.1 |
+| certifi | 2026.10.23 |
+| setuptools | 84.2.1 |
+| wheel | 0.48.0 |
+| nbconvert | 7.17.2 |
 | pyOpenssl | 26.4.0 |
-| Werkzeug | 3.1.6 |
+| Werkzeug | 3.1.9 |
 | requests | 2.34.2 |
-| tornado | 6.5.10 |
-| transformers | 4.53.0 |
+| tornado | 6.6.1 |
+| transformers | 5.10.4 |
 | jupyter_server | 2.21.1 |
 
 **Other tools and utilities**
 
 | Tool | Version | Path |
 |------|---------|------|
-| [git](https://github.com/git/git) | 2.50.1 | 
+| [git](https://github.com/git/git) | 2.56.1 | 
 | [conda](https://github.com/conda/conda) | 26.1.1 | /opt/conda |
 
 **Additional linux tools and packages**
 
 | Tool / library | Version |
 |----------------|---------|
-| apt-transport-https | 2.6.1 |
-| apt-utils | 2.6.1 |
-| ca-certificates | 20250419~deb12u1 |
+| apt-transport-https | 2.6.2 |
+| apt-utils | 2.6.2 |
+| ca-certificates | 20250419~deb12u2 |
 | curl | 7.88.1-10+deb12u15 |
 | dialog | 1.3-20230209-1 |
 | git | 1:2.39.5-0+deb12u3 |
 | gnupg2 | 2.2.40-1.1+deb12u2 |
 | htop | 3.2.2-2 |
 | iproute2 | 6.1.0-3 |
-| jq | 1.6-2.1+deb12u2 |
+| jq | 1.6-2.1+deb12u3 |
 | less | 590-2.1~deb12u2 |
 | libc6 | 2.36-9+deb12u14 |
 | libgssapi-krb5-2 | 1.20.1-2+deb12u5 |
@@ -93,13 +93,13 @@ mcr.microsoft.com/devcontainers/anaconda:dev-3
 | openssh-client | 1:9.2p1-2+deb12u10 |
 | procps | 2:4.0.2-3 |
 | psmisc | 23.6-1 |
-| rsync | 3.2.7-1+deb12u6 |
+| rsync | 3.5.0+ds1-0+deb12u1 |
 | strace | 6.1-0.1 |
 | sudo | 1.9.13p3-1+deb12u4 |
 | unzip | 6.0-28+deb12u1 |
 | vim-tiny | 2:9.0.1378-2+deb12u2 |
 | wget | 1.21.3-1+deb12u1 |
 | zip | 3.0-13+deb12u1 |
-| zlib1g | 1:1.2.13.dfsg-1 |
+| zlib1g | 1:1.2.13.dfsg-1+deb12u1 |
 | zsh | 5.9-4+b15 |
 
