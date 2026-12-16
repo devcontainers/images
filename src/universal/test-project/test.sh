@@ -144,6 +144,14 @@ check-version-ge "git-lfs-requirement" "$(git-lfs --version | awk '{sub(/^git-lf
 check "docker" docker --version
 check "kubectl" kubectl version --client
 check "helm" helm version
+check "minikube" minikube version
+minikube_go_version=$(go version /usr/local/bin/minikube | awk '{sub(/^go/, "", $2); print $2}')
+case "${minikube_go_version}" in
+	1.26.*) check-version-ge "minikube-go-requirement" "${minikube_go_version}" "1.26.10" ;;
+	1.27.*) check-version-ge "minikube-go-requirement" "${minikube_go_version}" "1.27.3" ;;
+	*) check-version-ge "minikube-go-requirement" "${minikube_go_version}" "1.28.0" ;;
+esac
+check "no-minikube-build-leftovers" sudo bash -c "! ls -d /root/go /root/.cache/go-build /tmp/tmp.*/src/out/minikube 2>/dev/null | grep -q ."
 certifi_version=$(conda list certifi | awk '$1 == "certifi" {print $2}')
 if [[ -n "${certifi_version}" ]]; then
 	check-version-ge "conda-certifi-requirement" "${certifi_version}" "2026.10.19"
