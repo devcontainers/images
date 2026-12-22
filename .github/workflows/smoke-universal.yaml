@@ -8,7 +8,7 @@ on:
   pull_request:
     paths:
       - src/universal/**
-      - .github/universal/smoke-universal.yaml
+      - .github/workflows/smoke-universal.yaml
       - .github/actions/**
       - build/**
 jobs:
@@ -19,6 +19,38 @@ jobs:
     - name: Checkout
       id: checkout
       uses: actions/checkout@v7
+    - name: Use overlay2 for Docker 29 containerd image store
+      shell: bash
+      run: |
+        set -euo pipefail
+
+        docker_version="$(docker version --format '{{.Server.Version}}')"
+        docker_driver_status="$(docker info --format '{{.DriverStatus}}')"
+        docker_version_major="${docker_version%%.*}"
+
+        if [[ "$docker_version_major" == "29" && "$docker_driver_status" == *"io.containerd.snapshotter.v1"* ]]; then
+          echo "Docker ${docker_version} is using the containerd image store; switching to overlay2."
+          sudo python3 - <<'PY'
+        import json
+        from pathlib import Path
+
+        path = Path("/etc/docker/daemon.json")
+        config = json.loads(path.read_text()) if path.exists() else {}
+        config.setdefault("features", {})["containerd-snapshotter"] = False
+        config["storage-driver"] = "overlay2"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(config) + "\n")
+        PY
+          sudo systemctl restart docker
+
+          storage_driver="$(docker info --format '{{.Driver}}')"
+          if [[ "$storage_driver" != "overlay2" ]]; then
+            echo "Docker is using ${storage_driver} after the storage driver switch." >&2
+            exit 1
+          fi
+        else
+          echo "Docker ${docker_version} is using ${docker_driver_status}; leaving the storage driver unchanged."
+        fi
     - name: Smoke test
       env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
