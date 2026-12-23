@@ -18,8 +18,8 @@
             "version": "latest"
         },
         "ghcr.io/devcontainers/features/node:2": {
-            "version": "24",
-            "additionalVersions": "22"
+            "version": "26",
+            "additionalVersions": "24"
         },
         "ghcr.io/devcontainers/features/python:1": {
             "version": "3.14.2",

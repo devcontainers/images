@@ -1,5 +1,5 @@
 {
-	"version": "6.1.16",
+	"version": "6.1.17",
 	"build": {
 		"latest": true,
 		"rootDistro": "debian",

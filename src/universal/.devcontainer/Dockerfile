@@ -39,8 +39,6 @@ RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \
         zip \
         libgdiplus \
         jq \
-        # By default pip is not available in the buildpacks image
-        python3-pip \
         #.NET Core related pre-requisites
         libc6 \
         libgcc1 \

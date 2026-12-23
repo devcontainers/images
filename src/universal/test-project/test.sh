@@ -166,11 +166,11 @@ check "RAILS_DEVELOPMENT_HOSTS is set correctly" echo $RAILS_DEVELOPMENT_HOSTS |
 check "oryx" oryx --version
 
 # Ensures nvm works in a Node Project
-check "default-node-version" bash -c "node --version | grep 24."
+check "default-node-version" bash -c "node --version | grep 26."
 check "default-node-location" bash -c "which node | grep /home/codespace/nvm/current/bin"
-check "nvm-switches-to-additional-node-version" bash -c ". /usr/local/share/nvm/nvm.sh && nvm use 22 && node --version | grep v22."
+check "nvm-switches-to-additional-node-version" bash -c ". /usr/local/share/nvm/nvm.sh && nvm use 24 && node --version | grep v24."
 check "node-location-after-switching-to-22" bash -c "which node | grep /home/codespace/nvm/current/bin"
-check "nvm-switches-back-to-default-node-version" bash -c ". /usr/local/share/nvm/nvm.sh && nvm use default && node --version | grep v24."
+check "nvm-switches-back-to-default-node-version" bash -c ". /usr/local/share/nvm/nvm.sh && nvm use default && node --version | grep v26."
 check "node-location-after-switching-back-to-default" bash -c "which node | grep /home/codespace/nvm/current/bin"
 
 # Ensures sdkman works in a Java Project
@@ -222,6 +222,7 @@ checkCondaPackageVersion "openssl" "3.5.8"
 checkCondaPackageVersion "urllib3" "2.6.3"
 checkCondaPackageVersion "brotli" "1.2.0"
 checkCondaPackageVersion "python-dotenv" "1.2.2"
+checkCondaPackageVersion "pyjwt" "2.15.1"
 
 ## Test Conda
 check "conda-update-conda" bash -c "conda update -c defaults -y conda"
