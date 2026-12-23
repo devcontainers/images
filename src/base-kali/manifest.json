@@ -1,0 +1,44 @@
+{
+	"version": "1.0.0",
+	"variants": [
+		"kali-rolling",
+		"kali-last-release",
+		"kali-bleeding-edge"
+	],
+	"build": {
+		"latest": false,
+		"rootDistro": "debian",
+		"architectures": {
+			"kali-rolling": [
+				"linux/amd64",
+				"linux/arm64"
+			],
+			"kali-last-release": [
+				"linux/amd64",
+				"linux/arm64"
+			],
+			"kali-bleeding-edge": [
+				"linux/amd64",
+				"linux/arm64"
+			]
+		},
+		"tags": [
+			"base-kali:${VERSION}-${VARIANT}"
+		],
+		"variantTags": {
+			"kali-rolling": [
+				"base-kali:${VERSION}-kali"
+			]
+		}
+	},
+	"dependencies": {
+		"image": "kalilinux/${VARIANT}",
+		"imageLink": "https://hub.docker.com/r/kalilinux/kali-rolling",
+		"git": {
+			"Oh My Zsh!": "/home/vscode/.oh-my-zsh"
+		},
+		"other": {
+			"git": {}
+		}
+	}
+}
