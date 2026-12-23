@@ -54,6 +54,8 @@ Alternatively, you can use the contents of [.devcontainer](.devcontainer) to ful
 
 Refer to [this guide](https://containers.dev/guide/dockerfile) for more details.
 
+When rebuilding or modifying this image in Codespaces. Git actions such as push may be blocked due to absence of git-lfs in PATH, either install git-lfs if you require it or use 'rm -f ./git/hooks/pre-push' to remove it. 
+
 ## Disabling Automatic Setup in Codespaces
 
 Codespaces will automatically perform some default setup when the `universal` image is used and no `postCreateCommand` is provided. This can be disabled with the `customizations.codespaces.disableAutomaticConfiguration` setting:
