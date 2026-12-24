@@ -34,7 +34,7 @@
 		}
 	},
 	"dependencies": {
-		"image": "kalilinux/${VARIANT}",
+		"image": "kalilinux/${VARIANT}:latest",
 		"imageLink": "https://hub.docker.com/r/kalilinux/kali-rolling",
 		"git": {
 			"Oh My Zsh!": "/home/vscode/.oh-my-zsh"
