@@ -625,8 +625,7 @@ function getLinuxPackageManagerForDistro(distroId)
     switch(distroId) {
         case 'apt':
         case 'debian':
-        case 'ubuntu':
-        case 'kali': return 'apt';
+        case 'ubuntu': return 'apt';
         case 'apk':
         case 'alpine': return 'apk';
     }
