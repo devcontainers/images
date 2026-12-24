@@ -6,7 +6,7 @@
 		"kali-bleeding-edge"
 	],
 	"build": {
-		"latest": false,
+		"latest": "kali-rolling",
 		"rootDistro": "debian",
 		"architectures": {
 			"kali-rolling": [
@@ -28,7 +28,9 @@
 		"variantTags": {
 			"kali-rolling": [
 				"base-kali:${VERSION}-kali"
-			]
+			],
+			"kali-last-release": [],
+			"kali-bleeding-edge": []
 		}
 	},
 	"dependencies": {

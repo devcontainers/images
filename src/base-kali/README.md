@@ -8,7 +8,7 @@
 |----------|-------|
 | *Categories* | Core, Other |
 | *Image type* | Dockerfile |
-| *Published images* | `base-kali:kali` |
+| *Published images* | mcr.microsoft.com/devcontainers/base-kali:1-kali |
 | *Available image variants* | `kali-rolling` (default), `kali-last-release`, `kali-bleeding-edge` |
 | *Published image architecture(s)* | x86-64, aarch64/arm64 |
 | *Container host OS support* | Linux, macOS, Windows |
@@ -27,23 +27,23 @@ See **[history](history)** for information on the contents of published images.
 
 ## Using this image
 
-Build locally from [.devcontainer](.devcontainer) or reference the built image in `.devcontainer/devcontainer.json`:
+You can reference a pre-built version of this image in `.devcontainer/devcontainer.json`:
 
 ```json
 {
-    "image": "base-kali:kali"
+    "image": "mcr.microsoft.com/devcontainers/base-kali:1-kali"
 }
 ```
 
-To build a specific branch, pass the `VARIANT` build argument:
+Alternatively, you can use the contents of [.devcontainer](.devcontainer) to fully customize your container's contents or to build it for a container host architecture not supported by the image. To build a specific branch, set the `VARIANT` build arg in `.devcontainer/devcontainer.json` (for example `kali-last-release`) and build with the Dev Container CLI:
 
 ```bash
-docker build --build-arg VARIANT=kali-last-release -t base-kali:kali-last-release src/base-kali/.devcontainer
+npx -y @devcontainers/cli build --workspace-folder src/base-kali
 ```
 
 The Dockerfile installs [`kali-linux-headless`](https://www.kali.org/docs/general-use/metapackages/), the metapackage recommended by Kali for containers (official Kali Docker images ship without any metapackage). Add `kali-linux-large` or `kali-linux-everything` per project if you need more tools.
 
-Beyond `git`, this image includes `zsh`, [Oh My Zsh!](https://ohmyz.sh/) with the `bira` theme as the default shell, a non-root `vscode` user with `sudo` access, and common development dependencies provided by the `common-utils` feature.
+Beyond `git`, this image includes `zsh`, [Oh My Zsh!](https://ohmyz.sh/), a non-root `vscode` user with `sudo` access, and a set of common dependencies for development.
 
 ## License
 

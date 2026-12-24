@@ -1,21 +1,23 @@
 {
     "build": {
         "dockerfile": "./Dockerfile",
-        "context": "."
+        "context": ".",
+        "args": {
+            "VARIANT": "kali-rolling"
+        }
     },
     "features": {
         "ghcr.io/devcontainers/features/common-utils:2": {
             "installZsh": "true",
             "configureZshAsDefaultShell": "true",
             "installOhMyZsh": "true",
-            "ohMyZshTheme": "bira",
             "username": "vscode",
             "userUid": "1000",
             "userGid": "1000",
             "upgradePackages": "false"
         },
         "ghcr.io/devcontainers/features/git:1": {
-            "version": "system",
+            "version": "os-provided",
             "ppa": "false"
         }
     },

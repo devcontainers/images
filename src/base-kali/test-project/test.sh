@@ -14,7 +14,6 @@ check "sudo" sudo echo "sudo works."
 check "zsh" zsh --version
 check "login-shell" sh -c "getent passwd ${USERNAME} | grep /bin/zsh"
 check "oh-my-zsh" [ -d "$HOME/.oh-my-zsh" ]
-check "zsh-theme-bira" sh -c "grep -q 'ZSH_THEME=\"bira\"' $HOME/.zshrc"
 check "login-shell-path" [ -f "/etc/profile.d/00-restore-env.sh" ]
 check "code" which code
 
