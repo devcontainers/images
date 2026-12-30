@@ -573,7 +573,7 @@ function bucketDefinition(definitionId, parentId, parentBuckets) {
 }
 
 // Get parent tag for a given child image
-function getParentTagForVersion(definitionId, version, registry, registryPath, variant) {
+function getParentTagForVersion(definitionId, gitReleaseVersion, registry, registryPath, variant) {
     let parentId = config.definitionBuildSettings[definitionId].parent;
     if (parentId) {
         if(typeof parentId !== 'string') {
@@ -598,7 +598,11 @@ function getParentTagForVersion(definitionId, version, registry, registryPath, v
         }
         
         // Parent image version may be different than child's
-        const parentVersion = getVersionFromRelease(version, parentId);
+        if (typeof gitReleaseVersion !== 'string' || gitReleaseVersion.charAt(0) !== 'v') {
+            console.warn(`(!) Warning: '${parentId}' release/version '${gitReleaseVersion}' is not a release tag; falling back to 'dev' tag.`);
+            return getTagsForVersion(parentId, 'dev', registry, registryPath, parentVariantId)[0];
+        }
+        const parentVersion = getVersionFromRelease(gitReleaseVersion, parentId);
         return getTagsForVersion(parentId, parentVersion, registry, registryPath, parentVariantId)[0];
     }
     return null;
