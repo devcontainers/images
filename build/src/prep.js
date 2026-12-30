@@ -28,7 +28,7 @@ async function prepDockerFile(devContainerDockerfilePath, definitionId, repo, re
     // Read Dockerfile
     const devContainerDockerfileRaw = await asyncUtils.readFile(devContainerDockerfilePath);
     // Use exact version of building, MAJOR if not
-    const version = isForBuild ? configUtils.getVersionFromRelease(release, definitionId) : configUtils.majorFromRelease(release, definitionId);
+    const imageVersion = isForBuild ? configUtils.getVersionFromRelease(release, definitionId) : configUtils.majorFromRelease(release, definitionId);
 
     // Create initial result object 
     const prepResult = {
@@ -37,12 +37,12 @@ async function prepDockerFile(devContainerDockerfilePath, definitionId, repo, re
         flattenedBaseImage: null,
         devContainerDockerfileModified: await updateScriptSources(devContainerDockerfileRaw, repo, release, true),
         meta: {
-            version: version,
+            version: imageVersion,
             definitionId: definitionId,
             variant: variant,
             gitRepository: repositoryUrl,
             gitRepositoryRelease: release,
-            contentsUrl: `${historyUrlPrefix}${definitionId}/${configUtils.getConfig('historyFolderName', 'history')}/${version}.md`,
+            contentsUrl: `${historyUrlPrefix}${definitionId}/${configUtils.getConfig('historyFolderName', 'history')}/${imageVersion}.md`,
             buildTimestamp: `${new Date().toUTCString()}`
         }
     };
@@ -56,7 +56,7 @@ async function prepDockerFile(devContainerDockerfilePath, definitionId, repo, re
         }
 
         // If building, update FROM to target registry and version if image has a parent
-        const parentTag = configUtils.getParentTagForVersion(definitionId, version, registry, registryPath, variant);
+        const parentTag = configUtils.getParentTagForVersion(definitionId, release, registry, registryPath, variant);
         if (parentTag) {
             prepResult.devContainerDockerfileModified = replaceFrom(prepResult.devContainerDockerfileModified, `FROM ${parentTag}`);
         }
@@ -103,7 +103,7 @@ async function prepDockerFile(devContainerDockerfilePath, definitionId, repo, re
                 fromCaptureGroups[1],
                 expectedRegistry,
                 expectedRegistryPath,
-                version,
+                imageVersion,
                 stubRegistry,
                 stubRegistryPath,
                 variant);
